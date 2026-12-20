@@ -175,14 +175,19 @@ def _render_login_form() -> None:
         submitted = st.form_submit_button("Sign In", type="primary", use_container_width=True)
 
     if submitted:
+        auth_username = ""
+        must_change = False
         with get_db() as db:
             ok, msg, user = authenticate_user(db, username, password)
-        if ok and user:
+            if ok and user:
+                auth_username = user.username
+                must_change = bool(user.must_change_password)
+        if ok and auth_username:
             now = time.time()
-            st.session_state["auth_user"] = user.username
+            st.session_state["auth_user"] = auth_username
             st.session_state["auth_login_ts"] = now
             st.session_state["auth_last_active_ts"] = now
-            st.session_state["auth_must_change"] = bool(user.must_change_password)
+            st.session_state["auth_must_change"] = must_change
             st.rerun()
         else:
             st.error(msg)
