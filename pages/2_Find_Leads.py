@@ -35,14 +35,25 @@ st.caption(
 )
 
 col1, col2, col3 = st.columns([2, 2, 1])
-selected_cats = col1.multiselect("Categories", options=default_cats, default=default_cats[:1])
-custom_cat = col1.text_input("Or add a custom category", placeholder="e.g. dermatologist")
-selected_city = col2.selectbox("City / Location", options=default_cities)
+selected_cats = col1.multiselect(
+    "Categories (type anything & press Enter)",
+    options=default_cats,
+    default=default_cats[:1],
+    accept_new_options=True,
+)
+custom_cat = col1.text_input("Or add a custom category", placeholder="e.g. motivational speakers, dermatologist")
+selected_city = col2.selectbox(
+    "City / Location (type anything & press Enter)",
+    options=default_cities,
+    accept_new_options=True,
+)
 max_places = col3.number_input("Places per batch", min_value=1, max_value=150, value=30, step=10)
 
 cats_to_run = list(selected_cats)
-if custom_cat.strip() and custom_cat.strip() not in cats_to_run:
-    cats_to_run.append(custom_cat.strip())
+for part in custom_cat.split(","):
+    cleaned = part.strip()
+    if cleaned and cleaned not in cats_to_run:
+        cats_to_run.append(cleaned)
 
 est_cost = 0.0 if is_mock else estimate_apify_cost_usd(int(max_places))
 with get_db() as db:
