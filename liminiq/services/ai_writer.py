@@ -130,7 +130,6 @@ def _call_openai(api_key: str, model: str, messages: list[dict[str, str]]) -> di
         model=model,
         messages=messages,
         response_format={"type": "json_object"},
-        temperature=0.3,
     )
     raw = response.choices[0].message.content or "{}"
     parsed = json.loads(raw)
