@@ -1,0 +1,47 @@
+services:
+  - type: web
+    name: liminiq-outreach-dashboard
+    runtime: docker
+    plan: starter
+    healthCheckPath: /_stcore/health
+    disk:
+      name: liminiq-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_INITIAL_PASSWORD
+        sync: false
+      - key: APIFY_TOKEN
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-6-luna
+      - key: MAIL_ADDRESS
+        value: liminiqinfo@gmail.com
+      - key: MAIL_APP_PASSWORD
+        sync: false
+      - key: APP_SECRET_KEY
+        sync: false
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "465"
+      - key: IMAP_HOST
+        value: imap.gmail.com
+      - key: IMAP_PORT
+        value: "993"
+      - key: SENDER_NAME
+        value: Ashutosh Shekhar
+      - key: BUSINESS_NAME
+        value: LIMINIQ
+      - key: BUSINESS_CONTACT_LINE
+        value: "Ashutosh Shekhar | LIMINIQ | liminiq.com | +91 9431471654 | Paschim Vihar, Delhi"
+      - key: MODE
+        value: approval
+      - key: DRY_RUN
+        value: "true"
+      - key: MOCK_MODE
+        value: "true"
