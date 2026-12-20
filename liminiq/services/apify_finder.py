@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
+from decimal import Decimal
 import json
 import logging
 from typing import Any
@@ -95,8 +97,8 @@ def _call_apify_actor(token: str, run_input: dict[str, Any], max_charge_usd: flo
     client = ApifyClient(token)
     run = client.actor("compass/crawler-google-places").call(
         run_input=run_input,
-        max_total_charge_usd=max_charge_usd,
-        timeout_secs=180,
+        max_total_charge_usd=Decimal(str(max_charge_usd)),
+        run_timeout=timedelta(seconds=180),
     )
     if not run:
         raise RuntimeError("Apify run did not return a run object.")
